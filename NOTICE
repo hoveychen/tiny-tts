@@ -1,0 +1,21 @@
+tiny-tts
+Copyright 2026 hoveychen
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes or builds on the following third-party work:
+
+- Kokoro-82M and Kokoro-82M-v1.1-zh (https://huggingface.co/hexgrad/Kokoro-82M,
+  https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), Apache License 2.0.
+  The models in this repository were distilled from audio synthesised by these teacher models.
+  models/en/vocab.json and models/zh/vocab.json are the "vocab" tables copied verbatim from the
+  config.json of Kokoro-82M and Kokoro-82M-v1.1-zh respectively. No Kokoro weights are included.
+  The voice names follow the Kokoro voices whose speech each voice was trained on.
+
+- chotu-tts by KingNish24 (https://github.com/KingNish24/chotu-tts), Apache License 2.0.
+  The model architecture follows chotu-tts, and its training code was used as a reference.
+  No chotu-tts weights or synthesised outputs were used.
+
+- misaki (https://github.com/hexgrad/misaki), Apache License 2.0, is used at runtime as the
+  grapheme-to-phoneme front-end (it is a dependency, not vendored). Parts of tiny_tts.py's text
+  normalisation reproduce the preprocessing used to build the training data.

@@ -1,0 +1,21 @@
+# inference runtime
+onnxruntime>=1.17
+numpy
+soundfile
+# text front-end: misaki G2P (the same version used to phonemize the training data).
+# misaki is installed without its [en] extra on purpose: that extra pulls in torch via
+# spacy-curated-transformers, which the non-transformer English G2P used here does not need.
+misaki==0.9.4
+addict
+regex
+# English
+num2words
+spacy>=3.7,<4
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+# Chinese
+cn2an
+jieba
+ordered-set
+pypinyin
+pypinyin-dict
+opencc-python-reimplemented
