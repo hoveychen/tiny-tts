@@ -11,6 +11,8 @@ one voice each, adjustable speed, 24 kHz output, about **70× faster than real t
 | speed | 0.7–1.3× | 0.7–1.3× |
 | text front-end | `en_text.py` (misaki US G2P + espeak-ng for unknown words) | `zh_text_en.py`, `zh_text.py` (misaki ZHG2P 1.1 + number rules) |
 
+**[▶ Listen to samples in the browser](https://hoveychen.github.io/tiny-tts/)** (files in [`docs/samples`](docs/samples)).
+
 Both voices are synthetic: they were designed from a written description. No real person was cloned.
 
 **License: the models are for non-commercial use only (CC BY-NC 4.0); the code is Apache-2.0.** See [below](#license-and-acknowledgements).
@@ -114,7 +116,7 @@ It is still in the history, under its original license: `git checkout 656cb92`.
 
 ## License and acknowledgements
 
-- **Models** (everything in `models/` except the `vocab.json` files): [CC BY-NC 4.0](models/LICENSE), non-commercial use only.
+- **Models** (everything in `models/` except the `vocab.json` files) and the **samples** in `docs/samples`: [CC BY-NC 4.0](models/LICENSE), non-commercial use only.
 - **Code**: Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 - [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache-2.0) is the teacher model and generated both voices.
