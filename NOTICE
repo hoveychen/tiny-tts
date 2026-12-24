@@ -1,21 +1,26 @@
 tiny-tts
 Copyright 2026 hoveychen
 
-This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+The code is licensed under the Apache License, Version 2.0 (see LICENSE).
+The models (models/*/*.onnx and models/*/voices.npy) are licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International license (see models/LICENSE): non-commercial use only.
 
 It includes or builds on the following third-party work:
 
+- Qwen3-TTS (https://github.com/QwenLM/Qwen3-TTS), Apache License 2.0.
+  The models in this repository were distilled from audio synthesised by it; both voices were designed
+  with it from a written description. No Qwen3-TTS weights are included.
+
 - Kokoro-82M and Kokoro-82M-v1.1-zh (https://huggingface.co/hexgrad/Kokoro-82M,
   https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), Apache License 2.0.
-  The models in this repository were distilled from audio synthesised by these teacher models.
   models/en/vocab.json and models/zh/vocab.json are the "vocab" tables copied verbatim from the
   config.json of Kokoro-82M and Kokoro-82M-v1.1-zh respectively. No Kokoro weights are included.
-  The voice names follow the Kokoro voices whose speech each voice was trained on.
+  An earlier version of these models, used as the starting point for training, was distilled from their audio.
 
 - chotu-tts by KingNish24 (https://github.com/KingNish24/chotu-tts), Apache License 2.0.
   The model architecture follows chotu-tts, and its training code was used as a reference.
   No chotu-tts weights or synthesised outputs were used.
 
 - misaki (https://github.com/hexgrad/misaki), Apache License 2.0, is used at runtime as the
-  grapheme-to-phoneme front-end (it is a dependency, not vendored). Parts of tiny_tts.py's text
-  normalisation reproduce the preprocessing used to build the training data.
+  grapheme-to-phoneme front-end (it is a dependency, not vendored). The text
+  normalisation in en_text.py, zh_text.py and zh_text_en.py reproduces the preprocessing used to build the training data.
