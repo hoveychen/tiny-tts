@@ -1,26 +1,156 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>tiny-tts samples</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6v4M5 3v10M8 5v6M11 2v12M14 6v4' stroke='%231a8a9a' stroke-width='2'/%3E%3C/svg%3E">
+<title>tiny-tts: Chinese and English speech in your browser</title>
+<meta name="description" content="A 1.2 MB Chinese and English text-to-speech model that runs entirely in your browser.">
 <style>
-:root{color-scheme:light dark}
-body{font:17px/1.55 system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:2.5rem 1.25rem}
-h1{margin:0 0 .25rem} h2{margin:2.5rem 0 0;font-size:1.2rem}
-figure{margin:0;padding:1.1rem 0;border-bottom:1px solid rgba(128,128,128,.35)}
-small{display:block;opacity:.65;margin:.2rem 0 .6rem} audio{width:100%}
-</style></head><body>
-<h1>tiny-tts samples</h1>
-<p>Unedited output of the two 1.45 MB INT8 models in <a href="https://github.com/hoveychen/tiny-tts">hoveychen/tiny-tts</a>, encoded as 96 kbit/s MP3. Both voices are synthetic; no real person was cloned.</p>
-<h2>English</h2>
-<figure><figcaption lang="en">Hi there! This tiny model is only one and a half megabytes. Would you believe it speaks in real time?<small>1× speed · 6.2 s</small></figcaption><audio controls preload="none" src="samples/en_1.mp3"></audio></figure>
-<figure><figcaption lang="en">Last summer we rented a small cabin by the lake. There was no internet, and the nearest store was twenty minutes away. At first the kids complained. By the third day, they didn&#x27;t want to leave! Would I do it again? Of course I would.<small>1× speed · 13.3 s</small></figcaption><audio controls preload="none" src="samples/en_2.mp3"></audio></figure>
-<figure><figcaption lang="en">Emily and Kevin left at 7:45. Did they remember the tickets?<small>1× speed · 4.3 s</small></figcaption><audio controls preload="none" src="samples/en_3.mp3"></audio></figure>
-<figure><figcaption lang="en">Could you help me find the train station?<small>0.7× speed · 3.1 s</small></figcaption><audio controls preload="none" src="samples/en_4_slow.mp3"></audio></figure>
-<figure><figcaption lang="en">Could you help me find the train station?<small>1.3× speed · 1.7 s</small></figcaption><audio controls preload="none" src="samples/en_4_fast.mp3"></audio></figure>
-<h2>Chinese (Mandarin)</h2>
-<figure><figcaption lang="zh">你好！这个模型只有1.5兆，却能在一个处理器核心上实时说话。<small>1× speed · 6.3 s</small></figcaption><audio controls preload="none" src="samples/zh_1.mp3"></audio></figure>
-<figure><figcaption lang="zh">昨天晚上下了一场雨，今天早上空气特别清新。我沿着河边走了很久，路上碰见几个老朋友，大家聊得很开心。你有空的话，周末也一起来吧？<small>1× speed · 13.4 s</small></figcaption><audio controls preload="none" src="samples/zh_2.mp3"></audio></figure>
-<figure><figcaption lang="zh">明天下午3点开会，记得把PPT发到我的邮箱，顺便连一下WiFi。<small>1× speed · 6.4 s</small></figcaption><audio controls preload="none" src="samples/zh_3.mp3"></audio></figure>
-<figure><figcaption lang="zh">请问，去火车站怎么走？<small>0.7× speed · 4.2 s</small></figcaption><audio controls preload="none" src="samples/zh_4_slow.mp3"></audio></figure>
-<figure><figcaption lang="zh">请问，去火车站怎么走？<small>1.3× speed · 2.2 s</small></figcaption><audio controls preload="none" src="samples/zh_4_fast.mp3"></audio></figure>
-<p><small>Samples and models: <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, non-commercial use only.</small></p>
-</body></html>
+:root{color-scheme:light dark;--ink:#12262b;--soft:#5b7077;--page:#eef3f3;--sheet:#fff;--line:#c9d6d8;--deep:#0e5a66;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#dfe9ea;--soft:#93a8ad;--page:#0d1719;--sheet:#142226;--line:#2b4046;--deep:#6cc3cf;--on:#08191c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 system-ui,"PingFang SC","Noto Sans SC",sans-serif}
+main{max-width:43rem;margin:0 auto;padding:clamp(1.5rem,6vw,4rem) 1.1rem 3rem}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+h1{font-size:1.05rem;font-weight:650;margin:0}
+.lead{font-size:clamp(1.55rem,5.4vw,2.2rem);line-height:1.3;font-weight:600;margin:1.6rem 0 1.4rem;text-wrap:balance}
+button,a.b{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:.5rem;padding:.45rem .8rem;min-height:2.75rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,a.b:hover{border-color:var(--deep)}
+:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+#say{background:var(--deep);border-color:var(--deep);color:var(--on);font-weight:600;min-width:7.5rem;justify-content:center;padding:.6rem 1.4rem}
+#lang{border:0;padding:0 .3rem;color:var(--soft)}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:.8rem;overflow:hidden}
+.sheet:focus-within{border-color:var(--deep)}
+textarea{display:block;width:100%;min-height:8.5rem;resize:vertical;border:0;outline:0;background:none;color:inherit;font:inherit;font-size:1.15rem;padding:1rem 1.1rem}
+canvas{display:block;width:100%;height:72px;border-top:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:1rem}
+.row label{display:flex;align-items:center;gap:.6rem;flex:1 1 11rem}
+input[type=range]{flex:1;accent-color:var(--deep);min-width:6rem;height:2rem}
+output{font-variant-numeric:tabular-nums;min-width:2.6rem}
+#status{min-height:1.6rem;margin:.9rem 0 0;color:var(--soft);font-variant-numeric:tabular-nums}
+#status.bad{color:light-dark(#b3261e,#ff9d94)}
+h2{font-size:1rem;margin:2.2rem 0 .7rem}
+#examples{display:grid;gap:.5rem}
+#examples button{text-align:left;background:var(--sheet)}
+#done[hidden]{display:none}
+footer{margin-top:2.6rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--soft);font-size:.92rem}
+footer a{color:var(--deep)}
+footer p{margin:.4rem 0}
+</style></head><body><main>
+<header><h1>tiny-tts</h1><button id="lang" type="button"></button></header>
+<p class="lead" data-t="lead"></p>
+<div class="sheet"><textarea id="text" maxlength="3000" spellcheck="false"></textarea><canvas id="wave" aria-hidden="true"></canvas></div>
+<div class="row"><button id="say" type="button" disabled></button>
+<label><span data-t="speed"></span><input id="speed" type="range" min="0.7" max="1.3" step="0.05" value="1"><output id="shown">1.00×</output></label></div>
+<p id="status" role="status"></p>
+<div class="row" id="done" hidden><button id="again" type="button" data-t="again"></button><a class="b" id="save" download="tiny-tts.wav" data-t="save"></a></div>
+<h2 data-t="try"></h2><div id="examples"></div>
+<footer><p data-t="about"></p><p data-t="rights"></p><p><a href="https://github.com/hoveychen/tiny-tts">GitHub</a> · <a href="samples.html" data-t="older"></a></p></footer>
+</main><script>
+const VERSION = "cfb89295", TOTAL = 3336113;
+const WORDS = {
+  en: { lang: "中文", lead: "Type Chinese, English, or both in one sentence, and hear it.", speed: "Speed", say: "Speak", stop: "Stop", again: "Play again", save: "Download WAV", try: "Try one of these",
+    about: "The voice is computed on your device by a 1.2 MB model and a 1.6 MB pronunciation dictionary. Your text is not sent anywhere. The voice is synthetic; no real person was cloned.",
+    rights: "Model and generated voice: non-commercial use only (CC BY-NC 4.0). The dictionary includes data from CC-CEDICT (CC BY-SA 4.0).",
+    older: "Recorded samples of the earlier single-language models", loading: p => `Downloading the model, ${p}%`, ready: "Ready.", empty: "Nothing in this text can be read aloud.", none: "Type something first.",
+    busy: "Working…", stats: (a, b, c) => `${a} s of sound, computed in ${b} s. First sound after ${c} ms.`, bad: e => `This did not work: ${e}. Reload the page to try again; an up-to-date browser is needed.` },
+  zh: { lang: "English", lead: "输入中文、英文，或者混着写，直接听它念出来。", speed: "语速", say: "念出来", stop: "停止", again: "再听一遍", save: "下载 WAV", try: "试试这几句",
+    about: "声音由一个 1.2 MB 的模型和 1.6 MB 的读音词典在你的设备上算出来，文字不会上传。音色是合成的，没有克隆真人。",
+    rights: "模型和生成的声音仅限非商业用途（CC BY-NC 4.0）。词典含有 CC-CEDICT 的数据（CC BY-SA 4.0）。",
+    older: "早先单语模型的录音样例", loading: p => `正在下载模型，${p}%`, ready: "可以开始了。", empty: "这段文字里没有能念的内容。", none: "先输入一点文字。",
+    busy: "正在合成…", stats: (a, b, c) => `${a} 秒声音，用 ${b} 秒算完，${c} 毫秒后出第一声。`, bad: e => `没有成功：${e}。请刷新页面重试，并使用较新的浏览器。` },
+};
+const EXAMPLES = ["今天天气很好，我们一起去公园走走吧。要是下雨怎么办？没关系，我准备了两把伞！", "这个bug我已经fix了，你pull一下最新的code，下午三点在Starbucks见。",
+  "Thank you for calling. Our office is closed today. Would you like to leave a message?", "她突然问我 why are you always so quiet，我不知道怎么回答。", "这件衣服原价1299元，打八折以后是1039.2元，活动到12月31日。"];
+const $ = i => document.getElementById(i), hash = new URLSearchParams(location.search).get("lang");
+let ui = WORDS[hash] ? hash : (navigator.language || "").startsWith("zh") ? "zh" : "en", T, note = () => T.loading(0), bad = false;
+function status(f, isBad) { note = f; bad = !!isBad; $("status").textContent = f(); $("status").className = bad ? "bad" : "" }
+function words() {
+  T = WORDS[ui]; document.documentElement.lang = ui == "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = T[e.dataset.t]);
+  $("lang").textContent = T.lang; $("text").setAttribute("aria-label", T.lead); label(); status(note, bad);
+}
+
+// --- sound: the worker sends tenths of a second, each is queued right behind the one before
+let ctx, rate = 24000, id = 0, run = null, nodes = new Set();
+function audio() {
+  if (!ctx) {
+    if (navigator.audioSession) navigator.audioSession.type = "playback"; // iPhone: also with the silent switch on
+    ctx = new AudioContext({ sampleRate: rate });
+  }
+  if (ctx.state != "running") ctx.resume();
+}
+function queue(x) {
+  const b = ctx.createBuffer(1, x.length, rate), n = ctx.createBufferSource();
+  b.copyToChannel(x, 0); n.buffer = b; n.connect(ctx.destination);
+  if (run.next < ctx.currentTime + .01) { const at = ctx.currentTime + .06; run.start ??= at; run.late += run.next ? at - run.next : 0; run.next = at }
+  n.start(run.next); run.next += b.duration;
+  nodes.add(n); n.onended = () => { nodes.delete(n); if (!nodes.size && run?.whole) { run.playing = false; label() } };
+}
+function silence() { nodes.forEach(n => { n.onended = null; n.stop() }); nodes.clear(); if (run) run.playing = false }
+const label = () => { $("say").textContent = run?.playing ? T.stop : T.say };
+function wav(x) {
+  const b = new DataView(new ArrayBuffer(44 + x.length * 2)), s = (a, t) => [...t].forEach((c, i) => b.setUint8(a + i, c.charCodeAt()));
+  s(0, "RIFF"); b.setUint32(4, 36 + x.length * 2, true); s(8, "WAVEfmt "); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+  b.setUint32(24, rate, true); b.setUint32(28, rate * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); s(36, "data"); b.setUint32(40, x.length * 2, true);
+  x.forEach((v, i) => b.setInt16(44 + i * 2, Math.max(-32768, Math.min(32767, Math.round(v * 32768))), true));
+  return new Blob([b], { type: "audio/wav" });
+}
+
+const worker = new Worker("worker.js?" + VERSION);
+worker.onmessage = ({ data: m }) => {
+  if (m.type == "loading") return status(() => T.loading(Math.min(99, Math.floor(m.bytes / TOTAL * 100))));
+  if (m.type == "ready") { rate = m.rate; $("say").disabled = false; return status(() => T.ready) }
+  if (m.type == "error") { silence(); $("say").disabled = true; label(); return status(() => T.bad(m.message), true) }
+  if (!run || m.id != run.id) return;
+  if (m.type == "start") { run.reading = m.reading; if (!m.pieces) { run.playing = false; label(); status(() => T.empty) } }
+  if (m.type == "sound") { run.first ??= performance.now() - run.t0; run.parts.push(m.sound); run.length += m.sound.length; queue(m.sound); draw() }
+  if (m.type == "end" && run.length) {
+    const r = run, x = new Float32Array(r.length); let at = 0;
+    for (const p of r.parts) { x.set(p, at); at += p.length }
+    r.whole = x; r.ms = m.ms;
+    if ($("save").href) URL.revokeObjectURL($("save").href);
+    $("save").href = URL.createObjectURL(wav(x)); $("done").hidden = false;
+    status(() => T.stats((r.length / rate).toFixed(1), (r.ms / 1000).toFixed(2), Math.round(r.first)));
+  }
+};
+worker.onerror = e => status(() => T.bad(e.message || "worker"), true);
+function speak() {
+  const text = $("text").value.trim();
+  silence();
+  if (!text) return status(() => T.none);
+  audio(); $("done").hidden = true;
+  run = { id: ++id, t0: performance.now(), parts: [], length: 0, next: 0, late: 0, playing: true };
+  worker.postMessage({ id, text, speed: +$("speed").value }); label(); status(() => T.busy); draw();
+}
+$("say").onclick = () => { if (!run?.playing) return speak(); silence(); if (!run.whole) { worker.postMessage({ id: ++id }); run = null; status(() => T.ready) } label(); draw() };
+$("again").onclick = () => { silence(); audio(); Object.assign(run, { next: 0, start: undefined, playing: true }); queue(run.whole); label(); draw() };
+$("speed").oninput = () => $("shown").textContent = (+$("speed").value).toFixed(2) + "×";
+$("lang").onclick = () => { ui = ui == "zh" ? "en" : "zh"; words() };
+$("text").onkeydown = e => { if (e.key == "Enter" && (e.metaKey || e.ctrlKey) && !$("say").disabled) speak() };
+for (const t of EXAMPLES) { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => { $("text").value = t; if (!$("say").disabled) speak() }; $("examples").append(b) }
+$("text").value = EXAMPLES[0];
+
+// --- waveform: one bar per tenth of a second, squeezed once the sentence is longer than the box
+let frame = 0;
+function draw() {
+  cancelAnimationFrame(frame);
+  const c = $("wave"), w = c.clientWidth, h = c.clientHeight, k = devicePixelRatio || 1, g = c.getContext("2d"), css = getComputedStyle(c);
+  if (c.width != w * k) { c.width = w * k; c.height = h * k }
+  g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h);
+  if (!run || !run.length) return;
+  const seconds = run.length / rate, wide = Math.min(w / 8, w / seconds), step = 3, played = run.playing && run.start != null ? ctx.currentTime - run.start : run.playing ? 0 : seconds;
+  run.peaks ??= []; // peak of every 1/20 s
+  for (; run.peaks.length < Math.floor(run.length / 1200);) {
+    const at = run.peaks.length * 1200, p = run.parts[Math.floor(at / 2400)] || []; let m = 0;
+    for (let i = at % 2400; i < at % 2400 + 1200; i++) m = Math.max(m, Math.abs(p[i] || 0));
+    run.peaks.push(m);
+  }
+  const deep = css.getPropertyValue("--deep"), line = css.getPropertyValue("--line");
+  for (let x = 0; x < seconds * wide; x += step) {
+    const t = x / wide, a = Math.floor(t * 20), b = Math.max(a + 1, Math.floor((x + step) / wide * 20)), v = Math.max(0, ...run.peaks.slice(a, b)) * (h - 14) * .95;
+    g.fillStyle = t <= played ? deep : line; g.fillRect(x, (h - Math.max(2, v)) / 2, 2, Math.max(2, v));
+  }
+  if (run.playing) frame = requestAnimationFrame(draw);
+}
+addEventListener("resize", draw);
+words();
+</script></body></html>
