@@ -1,5 +1,31 @@
 # tiny-tts
 
+**[▶ Try it in your browser](https://hoveychen.github.io/tiny-tts/)**: type Chinese, English or both in one sentence and hear it.
+Nothing to install; the page downloads 3.3 MB once and computes the voice on your device. Your text is not sent anywhere.
+
+There are two generations in this repository:
+
+- **One model for Chinese and English** (new, `docs/`): one voice, a calm, cool-toned woman, that can change language inside a sentence.
+  1.18 MB, run by an engine of our own written in Rust (here compiled to WebAssembly) that also turns text into phonemes, without ONNX or Python.
+- **One model per language** (below): ONNX files with a Python script.
+
+## The bilingual model in the browser
+
+| file | bytes | what |
+|---|---|---|
+| `docs/bi3.tts` | 1,177,656 | the INT8 model: three voice rows for statements, questions, exclamations |
+| `docs/zh-en.g2p` | 1,609,154 | pronunciation dictionary for both languages, with a small network for unknown words |
+| `docs/tts.wasm` | 549,303 | text to phonemes, synthesis |
+| `docs/index.html`, `docs/worker.js` | | the page |
+
+It needs a browser with WebAssembly SIMD (Chrome 91, Firefox 89, Safari 16.4 or later). In Chrome on an Apple M4 one second of
+sound takes about 0.03 s to compute, on one thread, and the first sound comes after 10 to 40 ms. Phones were not measured.
+To run a copy, serve `docs/` over HTTP, for example `python3 -m http.server -d docs`; opening the file directly does not work.
+
+Known limits: some sentence pauses are longer than natural; numbers next to an English product name inside Chinese text are read in Chinese; rare names may be misread.
+
+# One model per language
+
 Streaming text-to-speech in **1.45 MB**: one INT8 ONNX model for English and one for Mandarin Chinese,
 one voice each, adjustable speed, 24 kHz output, about **70× faster than real time on a single CPU thread**.
 
@@ -11,11 +37,11 @@ one voice each, adjustable speed, 24 kHz output, about **70× faster than real t
 | speed | 0.7–1.3× | 0.7–1.3× |
 | text front-end | `en_text.py` (misaki US G2P + espeak-ng for unknown words) | `zh_text_en.py`, `zh_text.py` (misaki ZHG2P 1.1 + number rules) |
 
-**[▶ Listen to samples in the browser](https://hoveychen.github.io/tiny-tts/)** (files in [`docs/samples`](docs/samples)).
+**[▶ Listen to samples of these two models](https://hoveychen.github.io/tiny-tts/samples.html)** (files in [`docs/samples`](docs/samples)).
 
 Both voices are synthetic: they were designed from a written description. No real person was cloned.
 
-**License: the models are for non-commercial use only (CC BY-NC 4.0); the code is Apache-2.0.** See [below](#license-and-acknowledgements).
+**License: the models are for non-commercial use only (CC BY-NC 4.0); the code is Apache-2.0; the pronunciation dictionary `docs/zh-en.g2p` is CC BY-SA 4.0.** See [below](#license-and-acknowledgements).
 
 ## Quick start
 
@@ -116,8 +142,10 @@ It is still in the history, under its original license: `git checkout 656cb92`.
 
 ## License and acknowledgements
 
-- **Models** (everything in `models/` except the `vocab.json` files) and the **samples** in `docs/samples`: [CC BY-NC 4.0](models/LICENSE), non-commercial use only.
-- **Code**: Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+- **Models** (`docs/bi3.tts` and everything in `models/` except the `vocab.json` files) and the **samples** in `docs/samples`: [CC BY-NC 4.0](models/LICENSE), non-commercial use only.
+- **Code**, including `docs/tts.wasm`: Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+- **Pronunciation dictionary** `docs/zh-en.g2p`: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), because it contains data from
+  [CC-CEDICT](https://cc-cedict.org/). All its sources: [docs/THIRD-PARTY.txt](docs/THIRD-PARTY.txt).
 
 - [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache-2.0) is the teacher model and generated both voices.
 - [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) and

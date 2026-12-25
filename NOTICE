@@ -2,8 +2,12 @@ tiny-tts
 Copyright 2026 hoveychen
 
 The code is licensed under the Apache License, Version 2.0 (see LICENSE).
-The models (models/*/*.onnx and models/*/voices.npy) are licensed under the Creative Commons
+The models (models/*/*.onnx, models/*/voices.npy and docs/bi3.tts) are licensed under the Creative Commons
 Attribution-NonCommercial 4.0 International license (see models/LICENSE): non-commercial use only.
+
+The pronunciation dictionary docs/zh-en.g2p is licensed under the Creative Commons Attribution-ShareAlike 4.0
+International license, https://creativecommons.org/licenses/by-sa/4.0/ . It contains data from CC-CEDICT (https://cc-cedict.org/)
+and other sources, all listed with their notices in docs/THIRD-PARTY.txt.
 
 It includes or builds on the following third-party work:
 
