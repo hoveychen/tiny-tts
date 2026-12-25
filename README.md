@@ -15,7 +15,7 @@ There are two generations in this repository:
 |---|---|---|
 | `docs/bi3.tts` | 1,177,656 | the INT8 model: three voice rows for statements, questions, exclamations |
 | `docs/zh-en.g2p` | 1,609,652 | pronunciation dictionary for both languages, with a small network for unknown words |
-| `docs/tts.wasm` | 566,276 | text to phonemes, synthesis |
+| `docs/tts.wasm` | 576,406 | text to phonemes, synthesis |
 | `docs/index.html`, `docs/worker.js` | | the page |
 
 It needs a browser with WebAssembly SIMD (Chrome 91, Firefox 89, Safari 16.4 or later). In Chrome on an Apple M4 one second of
